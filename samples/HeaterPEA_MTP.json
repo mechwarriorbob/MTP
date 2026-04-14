@@ -1,0 +1,54 @@
+{
+  "mtpVersion": "1.0",
+  "peaName": "HeaterPEA",
+  "peaDescription": "MTP Test Heater Process Equipment Assembly",
+  "opcuaEndpoint": "opc.tcp://localhost:4841/mtp",
+  "namespaceUri": "http://test.company.com/mtp/heater",
+  "services": [
+    {
+      "name": "HeatingService",
+      "procedures": [
+        {
+          "id": 0,
+          "name": "Default",
+          "parameters": {}
+        }
+      ],
+      "dataAssemblies": [
+        {
+          "type": "AnaMon",
+          "tagName": "Temperature",
+          "displayName": "Temperature",
+          "attributes": {
+            "V": 25.0,
+            "VUnit": "\u00b0C",
+            "VScaleMin": 0.0,
+            "VScaleMax": 200.0
+          }
+        },
+        {
+          "type": "AnaCtrl",
+          "tagName": "Setpoint",
+          "displayName": "Setpoint",
+          "attributes": {
+            "V": 100.0,
+            "VUnit": "\u00b0C",
+            "VMin": 20.0,
+            "VMax": 180.0
+          }
+        },
+        {
+          "type": "AnaMon",
+          "tagName": "Power",
+          "displayName": "Power Output",
+          "attributes": {
+            "V": 0.0,
+            "VUnit": "%",
+            "VScaleMin": 0.0,
+            "VScaleMax": 100.0
+          }
+        }
+      ]
+    }
+  ]
+}

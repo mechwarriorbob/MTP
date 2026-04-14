@@ -1,0 +1,402 @@
+{
+  "custom": {},
+  "params": {
+    "peaName": "HeaterPEA",
+    "serviceName": "HeatingService"
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "props": {
+      "style": {
+        "flexDirection": "column",
+        "gap": "16px",
+        "padding": "16px",
+        "backgroundColor": "#F5F5F5"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "props": {
+          "style": {
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "alignItems": "center",
+            "padding": "12px 16px",
+            "backgroundColor": "#2E75B6",
+            "borderRadius": "8px"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "props": {
+              "text": "HeaterPEA - HeatingService",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "20px",
+                "fontWeight": "bold"
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "props": {
+              "text": {
+                "type": "tag",
+                "config": {
+                  "path": "[MTP_HeaterPEA]HeaterPEA/ServiceState"
+                }
+              },
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "16px"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "props": {
+          "style": {
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "12px"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "props": {
+              "style": {
+                "flexDirection": "column",
+                "gap": "4px",
+                "padding": "12px",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": "8px",
+                "border": "1px solid #DDD",
+                "minWidth": "200px",
+                "flex": "1"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": "Temperature",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "14px"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": "AnaMon",
+                  "style": {
+                    "fontSize": "10px",
+                    "color": "#888"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": {
+                    "type": "tag",
+                    "config": {
+                      "path": "[MTP_HeaterPEA]HeaterPEA/Temperature"
+                    }
+                  },
+                  "style": {
+                    "fontSize": "28px",
+                    "fontWeight": "bold",
+                    "color": "#2E75B6"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": "\u00b0C",
+                  "style": {
+                    "fontSize": "11px",
+                    "color": "#888"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.linear-indicator",
+                "props": {
+                  "value": {
+                    "type": "tag",
+                    "config": {
+                      "path": "[MTP_HeaterPEA]HeaterPEA/Temperature"
+                    }
+                  },
+                  "range": {
+                    "low": 0.0,
+                    "high": 200.0
+                  },
+                  "style": {
+                    "height": "16px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "props": {
+              "style": {
+                "flexDirection": "column",
+                "gap": "4px",
+                "padding": "12px",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": "8px",
+                "border": "1px solid #DDD",
+                "minWidth": "200px",
+                "flex": "1"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": "Setpoint",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "14px"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": "AnaCtrl",
+                  "style": {
+                    "fontSize": "10px",
+                    "color": "#888"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": {
+                    "type": "tag",
+                    "config": {
+                      "path": "[MTP_HeaterPEA]HeaterPEA/Setpoint"
+                    }
+                  },
+                  "style": {
+                    "fontSize": "28px",
+                    "fontWeight": "bold",
+                    "color": "#2E75B6"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": "\u00b0C",
+                  "style": {
+                    "fontSize": "11px",
+                    "color": "#888"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.linear-indicator",
+                "props": {
+                  "value": {
+                    "type": "tag",
+                    "config": {
+                      "path": "[MTP_HeaterPEA]HeaterPEA/Setpoint"
+                    }
+                  },
+                  "range": {
+                    "low": 20.0,
+                    "high": 180.0
+                  },
+                  "style": {
+                    "height": "16px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "props": {
+              "style": {
+                "flexDirection": "column",
+                "gap": "4px",
+                "padding": "12px",
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": "8px",
+                "border": "1px solid #DDD",
+                "minWidth": "200px",
+                "flex": "1"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": "Power Output",
+                  "style": {
+                    "fontWeight": "bold",
+                    "fontSize": "14px"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": "AnaMon",
+                  "style": {
+                    "fontSize": "10px",
+                    "color": "#888"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": {
+                    "type": "tag",
+                    "config": {
+                      "path": "[MTP_HeaterPEA]HeaterPEA/Power"
+                    }
+                  },
+                  "style": {
+                    "fontSize": "28px",
+                    "fontWeight": "bold",
+                    "color": "#2E75B6"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "props": {
+                  "text": "%",
+                  "style": {
+                    "fontSize": "11px",
+                    "color": "#888"
+                  }
+                }
+              },
+              {
+                "type": "ia.display.linear-indicator",
+                "props": {
+                  "value": {
+                    "type": "tag",
+                    "config": {
+                      "path": "[MTP_HeaterPEA]HeaterPEA/Power"
+                    }
+                  },
+                  "range": {
+                    "low": 0.0,
+                    "high": 100.0
+                  },
+                  "style": {
+                    "height": "16px"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "props": {
+          "style": {
+            "flexDirection": "row",
+            "gap": "8px",
+            "justifyContent": "center",
+            "padding": "12px",
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": "8px",
+            "border": "1px solid #DDD"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "props": {
+              "text": "START",
+              "style": {
+                "backgroundColor": "#4CAF50",
+                "color": "#FFFFFF",
+                "fontWeight": "bold",
+                "borderRadius": "4px",
+                "minWidth": "80px",
+                "padding": "8px 16px"
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "props": {
+              "text": "STOP",
+              "style": {
+                "backgroundColor": "#FF9800",
+                "color": "#FFFFFF",
+                "fontWeight": "bold",
+                "borderRadius": "4px",
+                "minWidth": "80px",
+                "padding": "8px 16px"
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "props": {
+              "text": "PAUSE",
+              "style": {
+                "backgroundColor": "#2196F3",
+                "color": "#FFFFFF",
+                "fontWeight": "bold",
+                "borderRadius": "4px",
+                "minWidth": "80px",
+                "padding": "8px 16px"
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "props": {
+              "text": "ABORT",
+              "style": {
+                "backgroundColor": "#F44336",
+                "color": "#FFFFFF",
+                "fontWeight": "bold",
+                "borderRadius": "4px",
+                "minWidth": "80px",
+                "padding": "8px 16px"
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "props": {
+              "text": "RESET",
+              "style": {
+                "backgroundColor": "#9E9E9E",
+                "color": "#FFFFFF",
+                "fontWeight": "bold",
+                "borderRadius": "4px",
+                "minWidth": "80px",
+                "padding": "8px 16px"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+    "ignition_gateway": {
+      "url": "http://localhost:8088",
+      "username": "MinkR",
+      "password": "2~AD#Auzm#.A?JZ",
+      "description": "Default Ignition Gateway configuration"
+    },
+    "test_module": {
+      "module_id": "com.test.mtp.heater",
+      "module_name": "Test Heater PEA",
+      "version": "0.1.0",
+      "vendor": "Test Company",
+      "description": "Simple heater PEA for testing MTP functionality"
+    },
+    "test_tags": {
+      "provider": "default",
+      "folder": "TestMTP",
+      "tags": [
+        {
+          "name": "HeaterPEA/Temperature",
+          "type": "Float",
+          "initial_value": 25.0,
+          "description": "Current temperature reading"
+        },
+        {
+          "name": "HeaterPEA/Setpoint",
+          "type": "Float",
+          "initial_value": 50.0,
+          "description": "Temperature setpoint"
+        },
+        {
+          "name": "HeaterPEA/Enable",
+          "type": "Boolean",
+          "initial_value": false,
+          "description": "Enable heater control"
+        },
+        {
+          "name": "HeaterPEA/State",
+          "type": "String",
+          "initial_value": "IDLE",
+          "description": "Service state"
+        },
+        {
+          "name": "HeaterPEA/Command",
+          "type": "Integer",
+          "initial_value": 0,
+          "description": "Service command (0=None, 1=Start, 2=Stop)"
+        }
+      ]
+    },
+    "test_scenarios": [
+      {
+        "name": "Basic Connection Test",
+        "description": "Verify connectivity to Ignition Gateway",
+        "expected_result": "HTTP 200 response from Gateway"
+      },
+      {
+        "name": "Tag Read/Write Test",
+        "description": "Test reading and writing to test tags",
+        "expected_result": "Tags can be read and written successfully"
+      },
+      {
+        "name": "Service State Transition",
+        "description": "Test service state machine transitions",
+        "expected_result": "Service transitions through IDLE -> STARTING -> EXECUTE states"
+      },
+      {
+        "name": "Module Upload Test",
+        "description": "Upload test MTP module to Gateway",
+        "expected_result": "Module appears in Gateway module list"
+      }
+    ]
+  }
+  

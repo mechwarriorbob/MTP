@@ -1,0 +1,111 @@
+<?xml version="1.0" ?>
+<CAEXFile xmlns="http://www.dke.de/CAEX" SchemaVersion="3.0" FileName="HeaterPEA.aml">
+  <SuperiorStandardVersion>AutomationML 2.10</SuperiorStandardVersion>
+  <AdditionalInformation AutomationMLVersion="AutomationML 2.10"/>
+  <RoleClassLib Name="MTPServiceRoleClassLib">
+    <RoleClass Name="Service"/>
+    <RoleClass Name="Procedure"/>
+    <RoleClass Name="DataAssembly"/>
+    <RoleClass Name="AnalogMonitor"/>
+    <RoleClass Name="AnalogControl"/>
+    <RoleClass Name="MonitoredBinaryValve"/>
+    <RoleClass Name="MonitoredBinaryDrive"/>
+    <RoleClass Name="DiscreteIntegerManualInterface"/>
+    <RoleClass Name="StringView"/>
+  </RoleClassLib>
+  <SystemUnitClassLib Name="MTPServiceSUCLib">
+    <SystemUnitClass Name="HeatingService" ID="SUC_HeatingService"/>
+  </SystemUnitClassLib>
+  <InstanceHierarchy Name="HeaterPEA">
+    <Attribute Name="Description" AttributeDataType="xs:string">
+      <Value>MTP Test Heater Process Equipment Assembly</Value>
+    </Attribute>
+    <Attribute Name="OpcUaEndpoint" AttributeDataType="xs:string">
+      <Value>opc.tcp://localhost:4841/mtp</Value>
+    </Attribute>
+    <Attribute Name="NamespaceUri" AttributeDataType="xs:string">
+      <Value>http://test.company.com/mtp/heater</Value>
+    </Attribute>
+    <InternalElement Name="HeatingService" ID="IE_HeatingService" RefBaseSystemUnitPath="MTPServiceSUCLib/HeatingService">
+      <RoleRequirements RefBaseRoleClassPath="MTPServiceRoleClassLib/Service"/>
+      <InternalElement Name="Default" ID="IE_Proc_0">
+        <RoleRequirements RefBaseRoleClassPath="MTPServiceRoleClassLib/Procedure"/>
+        <Attribute Name="ProcedureId" AttributeDataType="xs:int">
+          <Value>0</Value>
+        </Attribute>
+      </InternalElement>
+      <InternalElement Name="Temperature" ID="IE_DA_Temperature">
+        <RoleRequirements RefBaseRoleClassPath="MTPServiceRoleClassLib/AnalogMonitor"/>
+        <Attribute Name="TagName" AttributeDataType="xs:string">
+          <Value>Temperature</Value>
+        </Attribute>
+        <Attribute Name="DisplayName" AttributeDataType="xs:string">
+          <Value>Temperature</Value>
+        </Attribute>
+        <Attribute Name="DataAssemblyType" AttributeDataType="xs:string">
+          <Value>AnaMon</Value>
+        </Attribute>
+        <Attribute Name="V" AttributeDataType="xs:double">
+          <Value>25.0</Value>
+        </Attribute>
+        <Attribute Name="VUnit" AttributeDataType="xs:string">
+          <Value>°C</Value>
+        </Attribute>
+        <Attribute Name="VScaleMin" AttributeDataType="xs:double">
+          <Value>0.0</Value>
+        </Attribute>
+        <Attribute Name="VScaleMax" AttributeDataType="xs:double">
+          <Value>200.0</Value>
+        </Attribute>
+      </InternalElement>
+      <InternalElement Name="Setpoint" ID="IE_DA_Setpoint">
+        <RoleRequirements RefBaseRoleClassPath="MTPServiceRoleClassLib/AnalogControl"/>
+        <Attribute Name="TagName" AttributeDataType="xs:string">
+          <Value>Setpoint</Value>
+        </Attribute>
+        <Attribute Name="DisplayName" AttributeDataType="xs:string">
+          <Value>Setpoint</Value>
+        </Attribute>
+        <Attribute Name="DataAssemblyType" AttributeDataType="xs:string">
+          <Value>AnaCtrl</Value>
+        </Attribute>
+        <Attribute Name="V" AttributeDataType="xs:double">
+          <Value>100.0</Value>
+        </Attribute>
+        <Attribute Name="VUnit" AttributeDataType="xs:string">
+          <Value>°C</Value>
+        </Attribute>
+        <Attribute Name="VMin" AttributeDataType="xs:double">
+          <Value>20.0</Value>
+        </Attribute>
+        <Attribute Name="VMax" AttributeDataType="xs:double">
+          <Value>180.0</Value>
+        </Attribute>
+      </InternalElement>
+      <InternalElement Name="Power" ID="IE_DA_Power">
+        <RoleRequirements RefBaseRoleClassPath="MTPServiceRoleClassLib/AnalogMonitor"/>
+        <Attribute Name="TagName" AttributeDataType="xs:string">
+          <Value>Power</Value>
+        </Attribute>
+        <Attribute Name="DisplayName" AttributeDataType="xs:string">
+          <Value>Power Output</Value>
+        </Attribute>
+        <Attribute Name="DataAssemblyType" AttributeDataType="xs:string">
+          <Value>AnaMon</Value>
+        </Attribute>
+        <Attribute Name="V" AttributeDataType="xs:double">
+          <Value>0.0</Value>
+        </Attribute>
+        <Attribute Name="VUnit" AttributeDataType="xs:string">
+          <Value>%</Value>
+        </Attribute>
+        <Attribute Name="VScaleMin" AttributeDataType="xs:double">
+          <Value>0.0</Value>
+        </Attribute>
+        <Attribute Name="VScaleMax" AttributeDataType="xs:double">
+          <Value>100.0</Value>
+        </Attribute>
+      </InternalElement>
+    </InternalElement>
+  </InstanceHierarchy>
+</CAEXFile>

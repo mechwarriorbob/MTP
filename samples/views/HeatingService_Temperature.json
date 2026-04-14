@@ -1,0 +1,155 @@
+{
+  "custom": {},
+  "params": {
+    "tagName": "Temperature",
+    "serviceName": "HeatingService"
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "props": {
+      "style": {
+        "flexDirection": "column",
+        "gap": "12px",
+        "padding": "16px",
+        "backgroundColor": "#FFFFFF",
+        "minWidth": "300px"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "props": {
+          "style": {
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "alignItems": "center"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "props": {
+              "text": "Temperature",
+              "style": {
+                "fontSize": "18px",
+                "fontWeight": "bold"
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "props": {
+              "text": "AnaMon",
+              "style": {
+                "backgroundColor": "#2196F3",
+                "color": "#FFFFFF",
+                "padding": "2px 8px",
+                "borderRadius": "4px",
+                "fontSize": "11px"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "props": {
+          "style": {
+            "flexDirection": "row",
+            "alignItems": "center",
+            "gap": "8px",
+            "padding": "4px 8px"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "props": {
+              "text": "Current Value:",
+              "style": {
+                "fontSize": "14px"
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "props": {
+              "text": {
+                "type": "tag",
+                "config": {
+                  "path": "[MTP_HeaterPEA]HeaterPEA/Temperature"
+                }
+              },
+              "style": {
+                "fontWeight": "bold",
+                "fontSize": "18px",
+                "color": "#2E75B6"
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "props": {
+              "text": "\u00b0C",
+              "style": {
+                "fontSize": "12px",
+                "color": "#666"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "props": {
+          "style": {
+            "flexDirection": "row",
+            "gap": "4px",
+            "alignItems": "center"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "props": {
+              "text": "0",
+              "style": {
+                "fontSize": "10px",
+                "color": "#888"
+              }
+            }
+          },
+          {
+            "type": "ia.display.linear-indicator",
+            "props": {
+              "value": {
+                "type": "tag",
+                "config": {
+                  "path": "[MTP_HeaterPEA]HeaterPEA/Temperature"
+                }
+              },
+              "range": {
+                "low": 0.0,
+                "high": 200.0
+              },
+              "style": {
+                "flex": "1",
+                "height": "20px"
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "props": {
+              "text": "200",
+              "style": {
+                "fontSize": "10px",
+                "color": "#888"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
